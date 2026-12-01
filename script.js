@@ -1,9 +1,43 @@
 //complete this code
-class Animal {}
+class Animal {
+	constructor (species){
+		this._species = species;
+	}
+	get species(){
+		return`${this._species}`;
+	}
+	makeSound(){
+		return `The ${this._species} makes a sound`
+	}
+}
 
-class Dog extends Animal {}
+class Cat extends Animal {
+	constructor(species){
+		super(species);
+	}
+	purr(){
+		return "purr";
+	}
+}
 
-class Cat extends Animal {}
+class Dog extends Animal {
+	constructor(species){
+		super(species);
+	}
+	bark(){
+		return "woof";
+	}
+}
+
+const myCat = new Cat("Siamese");
+console.log(myCat.makeSound());
+console.log(myCat.purr())
+
+const myDog = new Dog("Golden Retriever")
+console.log(myDog.makeSound());
+console.log(myDog.bark());
+
+
 
 // Do not change the code below this line
 window.Animal = Animal;
